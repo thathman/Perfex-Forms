@@ -1,0 +1,488 @@
+/**
+ * Perfex Form Builder — Builder CSS
+ *
+ * Styles for the 3-column builder layout, field cards, palette, and properties panel.
+ */
+
+/* ─── Toolbar ─────────────────────────────────────────── */
+.pf-builder-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    background: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    margin: -15px -15px 0 -15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.pf-toolbar-left {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+}
+
+.pf-toolbar-right {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.pf-inline-title {
+    border: none;
+    background: transparent;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 4px;
+    min-width: 200px;
+    max-width: 400px;
+    transition: all 0.2s;
+}
+
+.pf-inline-title:hover,
+.pf-inline-title:focus {
+    background: #f5f5f5;
+    outline: none;
+    border: 1px solid #ddd;
+}
+
+/* ─── Builder Container ──────────────────────────────── */
+.pf-builder-container {
+    display: flex;
+    margin: 15px -15px -15px -15px;
+    min-height: calc(100vh - 130px);
+}
+
+/* ─── Left Palette ───────────────────────────────────── */
+.pf-palette {
+    width: 220px;
+    flex-shrink: 0;
+    background: #fafafa;
+    border-right: 1px solid #e8e8e8;
+    padding: 12px;
+    overflow-y: auto;
+    max-height: calc(100vh - 130px);
+    position: sticky;
+    top: 60px;
+}
+
+.pf-palette-header {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #999;
+    margin: 12px 0 6px 0;
+    padding: 0 4px;
+}
+
+.pf-palette-header:first-child {
+    margin-top: 0;
+}
+
+.pf-palette-items {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.pf-palette-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 6px;
+    cursor: grab;
+    font-size: 12px;
+    font-weight: 500;
+    color: #555;
+    transition: all 0.15s ease;
+    user-select: none;
+}
+
+.pf-palette-item:hover {
+    border-color: #84c529;
+    background: #f8fff0;
+    color: #333;
+    transform: translateX(2px);
+}
+
+.pf-palette-item:active {
+    cursor: grabbing;
+}
+
+.pf-palette-item .fa {
+    width: 16px;
+    text-align: center;
+    color: #84c529;
+}
+
+.pf-palette-item.pf-dragging {
+    opacity: 0.8;
+    transform: rotate(2deg);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* ─── Center Canvas ──────────────────────────────────── */
+.pf-canvas-wrapper {
+    flex: 1;
+    padding: 20px 30px;
+    overflow-y: auto;
+    max-height: calc(100vh - 130px);
+    background: #f0f2f5;
+}
+
+.pf-canvas {
+    max-width: 700px;
+    margin: 0 auto;
+    min-height: 400px;
+}
+
+.pf-canvas-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    border: 2px dashed #ddd;
+    border-radius: 12px;
+    background: #fff;
+    text-align: center;
+}
+
+/* ─── Field Cards ────────────────────────────────────── */
+.pf-field-card {
+    display: flex;
+    align-items: stretch;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    transition: all 0.15s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.pf-field-card:hover {
+    border-color: #b8d89a;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.pf-field-card.pf-field-selected {
+    border-color: #84c529;
+    box-shadow: 0 0 0 2px rgba(132, 197, 41, 0.2);
+}
+
+.pf-field-drag-handle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    background: #fafafa;
+    border-right: 1px solid #eee;
+    cursor: grab;
+    color: #ccc;
+    font-size: 11px;
+    gap: 3px;
+    flex-shrink: 0;
+    transition: all 0.15s;
+}
+
+.pf-field-drag-handle:hover {
+    background: #f0f0f0;
+    color: #999;
+}
+
+.pf-field-drag-handle .fa-grip-vertical::before {
+    content: "⋮⋮";
+    font-family: inherit;
+    font-style: normal;
+    letter-spacing: -2px;
+}
+
+.pf-field-order {
+    font-size: 9px;
+    font-weight: 700;
+    color: #bbb;
+}
+
+.pf-field-body {
+    flex: 1;
+    padding: 12px 14px;
+    min-width: 0;
+}
+
+.pf-field-type-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    color: #84c529;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.pf-field-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 2px;
+}
+
+.pf-field-desc {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 6px;
+}
+
+.pf-field-preview {
+    margin-top: 6px;
+}
+
+.pf-field-preview .form-control {
+    max-width: 100%;
+    background: #fafafa;
+}
+
+.pf-field-preview label {
+    font-weight: 400;
+    margin-right: 12px;
+}
+
+.pf-field-actions {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+.pf-field-card:hover .pf-field-actions {
+    opacity: 1;
+}
+
+/* ─── Field placeholder (sortable) ───────────────────── */
+.pf-field-placeholder {
+    background: rgba(132, 197, 41, 0.1);
+    border: 2px dashed #84c529;
+    border-radius: 8px;
+    min-height: 50px;
+    margin-bottom: 8px;
+}
+
+/* ─── Special field previews ─────────────────────────── */
+.pf-file-preview {
+    padding: 16px;
+    text-align: center;
+    background: #fafafa;
+    border: 2px dashed #ddd;
+    border-radius: 6px;
+    color: #bbb;
+}
+
+.pf-stars {
+    color: #ffb800;
+    font-size: 20px;
+    letter-spacing: 3px;
+}
+
+.pf-scale-row {
+    display: flex;
+    gap: 4px;
+}
+
+.pf-scale-num {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    font-size: 11px;
+    color: #888;
+    background: #fafafa;
+}
+
+.pf-heading-preview {
+    font-size: 16px;
+    padding: 4px 0;
+}
+
+/* ─── Right Properties Panel ─────────────────────────── */
+.pf-properties {
+    width: 280px;
+    flex-shrink: 0;
+    background: #fff;
+    border-left: 1px solid #e8e8e8;
+    padding: 16px;
+    overflow-y: auto;
+    max-height: calc(100vh - 130px);
+    position: sticky;
+    top: 60px;
+}
+
+.pf-properties-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    text-align: center;
+}
+
+.pf-props-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* ─── Options Editor ─────────────────────────────────── */
+.pf-option-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.pf-option-row .form-control {
+    flex: 1;
+}
+
+.pf-option-handle {
+    cursor: grab;
+    color: #ccc;
+    padding: 4px;
+}
+
+.pf-option-handle:hover {
+    color: #999;
+}
+
+/* ─── Responsive ─────────────────────────────────────── */
+@media (max-width: 1200px) {
+    .pf-palette { width: 180px; }
+    .pf-properties { width: 250px; }
+}
+
+@media (max-width: 992px) {
+    .pf-builder-container {
+        flex-direction: column;
+    }
+    .pf-palette,
+    .pf-properties {
+        width: 100%;
+        max-height: none;
+        position: static;
+    }
+    .pf-palette {
+        flex-direction: row;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    .pf-palette-items {
+        flex-direction: row;
+    }
+}
+
+/* Dropzone hardening for empty builder state */
+#pf-fields-list {
+    min-height: 120px;
+}
+#pf-canvas-empty {
+    pointer-events: none;
+}
+
+/* Settings modal interaction + layout hardening */
+#pf-settings-modal {
+    z-index: 1060;
+}
+#pf-settings-modal .modal-dialog,
+#pf-settings-modal .modal-content,
+#pf-settings-modal .modal-body,
+#pf-settings-modal .tab-content,
+#pf-settings-modal .tab-pane {
+    pointer-events: auto;
+}
+#pf-settings-modal .modal-content {
+    position: relative;
+}
+#pf-settings-modal .modal-body {
+    max-height: calc(100vh - 180px);
+    overflow: auto;
+}
+
+/* Force correct Bootstrap tab visibility in case global CSS overrides it */
+#pf-settings-modal .tab-content > .tab-pane {
+    display: none;
+}
+#pf-settings-modal .tab-content > .active {
+    display: block;
+}
+
+/* Better settings sidebar styling */
+#pf-settings-modal .pf-settings-tabs {
+    padding: 0 10px;
+}
+#pf-settings-modal .pf-settings-tabs > li {
+    margin-bottom: 6px;
+}
+#pf-settings-modal .pf-settings-tabs > li > a {
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+    padding: 10px 12px;
+}
+#pf-settings-modal .pf-settings-tabs > li.active > a,
+#pf-settings-modal .pf-settings-tabs > li.active > a:hover,
+#pf-settings-modal .pf-settings-tabs > li.active > a:focus {
+    background: #84c529;
+    color: #fff;
+}
+
+/* Make form controls in modal visually consistent */
+#pf-settings-modal .form-control {
+    border-radius: 6px;
+}
+#pf-settings-modal .help-block {
+    font-size: 12px;
+    color: #777;
+}
+
+/* Settings modal checkbox visibility fix */
+#pf-settings-modal .checkbox input[type='checkbox'] {
+    -webkit-appearance: auto !important;
+    appearance: auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    position: static !important;
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    margin-right: 8px;
+    vertical-align: top;
+    accent-color: #84c529;
+    cursor: pointer;
+}
+#pf-settings-modal .checkbox label {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 6px;
+    cursor: pointer;
+    color: #333;
+    font-weight: 500;
+}
+#pf-settings-modal .checkbox {
+    margin-top: 6px;
+    margin-bottom: 10px;
+}

@@ -1,0 +1,914 @@
+/**
+ * Perfex Form Builder — Public Form CSS
+ *
+ * Standalone styles for public-facing forms (classic + conversational + thank you).
+ * Modern, clean design. Mobile-responsive.
+ */
+
+/* ─── Reset & Base ───────────────────────────────────── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #1a1a2e;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── CLASSIC MODE ───────────────────────────────────── */
+.pf-body-classic {
+    background:
+        radial-gradient(circle at 10% 10%, rgba(255, 193, 7, 0.16), transparent 35%),
+        radial-gradient(circle at 88% 14%, rgba(0, 176, 255, 0.2), transparent 34%),
+        linear-gradient(145deg, #06263b 0%, #0b4c74 45%, #0f7aa8 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.pf-form-wrapper {
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.pf-form-header {
+    background: rgba(255,255,255,0.97);
+    border-radius: 16px;
+    padding: 32px 28px 20px;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 18px 36px rgba(5, 25, 40, 0.24);
+    border: 1px solid rgba(255,255,255,0.5);
+}
+
+.pf-header-accent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: var(--pf-primary, #4f46e5);
+    border-radius: 12px 12px 0 0;
+}
+
+.pf-form-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.pf-form-desc {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.pf-required-note {
+    font-size: 13px;
+    color: #999;
+}
+
+.pf-required {
+    color: #e53e3e;
+    font-weight: 700;
+}
+
+/* ─── Errors ─────────────────────────────────────────── */
+.pf-errors {
+    background: #fff5f5;
+    border: 1px solid #feb2b2;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+}
+
+.pf-errors ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.pf-errors li {
+    color: #c53030;
+    font-size: 14px;
+    padding: 2px 0;
+}
+
+.pf-error-icon {
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+/* ─── Form ───────────────────────────────────────────── */
+.pf-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pf-field-group {
+    background: rgba(255,255,255,0.97);
+    border-radius: 14px;
+    padding: 24px 28px;
+    box-shadow: 0 12px 24px rgba(5, 25, 40, 0.22);
+    transition: box-shadow 0.2s ease;
+    border: 1px solid rgba(255,255,255,0.45);
+}
+
+.pf-field-group:focus-within {
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12), 0 0 0 2px var(--pf-primary-light);
+}
+
+.pf-label {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin-bottom: 6px;
+}
+
+.pf-help-text {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 12px;
+}
+
+/* ─── Inputs ─────────────────────────────────────────── */
+.pf-input,
+.pf-textarea,
+.pf-select {
+    display: block;
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-family: inherit;
+    color: #1a1a2e;
+    background: #f8f9fa;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.pf-input:focus,
+.pf-textarea:focus,
+.pf-select:focus {
+    border-color: var(--pf-primary);
+    background: #fff;
+    box-shadow: 0 0 0 3px var(--pf-primary-light);
+}
+
+.pf-textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.pf-select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M6 8L1 3h10z' fill='%23999'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+}
+
+/* ─── Choice Fields ──────────────────────────────────── */
+.pf-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pf-choice-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #f8f9fa;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-weight: 400;
+}
+
+.pf-choice-item:hover {
+    background: #fff;
+    border-color: var(--pf-primary);
+}
+
+.pf-choice-item input {
+    display: none;
+}
+
+.pf-choice-item input:checked ~ .pf-choice-indicator {
+    background: var(--pf-primary);
+    border-color: var(--pf-primary);
+}
+
+.pf-choice-item input:checked ~ .pf-choice-text {
+    font-weight: 600;
+}
+
+.pf-choice-item input:checked + .pf-choice-indicator::after {
+    content: '';
+    display: block;
+}
+
+.pf-choice-indicator {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #cbd5e0;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+}
+
+.pf-choice-radio .pf-choice-indicator {
+    border-radius: 50%;
+}
+
+.pf-choice-radio .pf-choice-indicator::after {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff;
+    display: none;
+}
+
+.pf-choice-checkbox .pf-choice-indicator {
+    border-radius: 4px;
+}
+
+.pf-choice-checkbox .pf-choice-indicator::after {
+    width: 12px;
+    height: 12px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E") center/contain no-repeat;
+    display: none;
+}
+
+.pf-choice-text {
+    font-size: 15px;
+}
+
+/* ─── File Upload ────────────────────────────────────── */
+.pf-file-upload {
+    position: relative;
+}
+
+.pf-file-input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.pf-file-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 30px 20px;
+    background: #f8f9fa;
+    border: 2px dashed #cbd5e0;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    color: #888;
+    transition: all 0.2s;
+}
+
+.pf-file-label:hover {
+    border-color: var(--pf-primary);
+    background: #fff;
+}
+
+.pf-file-icon {
+    font-size: 28px;
+}
+
+/* ─── Rating ─────────────────────────────────────────── */
+.pf-rating {
+    display: flex;
+    gap: 8px;
+}
+
+.pf-star {
+    font-size: 32px;
+    color: #ddd;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+}
+
+.pf-star:hover,
+.pf-star.pf-star-active {
+    color: #ffb800;
+    transform: scale(1.15);
+}
+
+/* ─── Scale ──────────────────────────────────────────── */
+.pf-scale {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.pf-scale-item {
+    cursor: pointer;
+}
+
+.pf-scale-item input {
+    display: none;
+}
+
+.pf-scale-item span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #666;
+    background: #f8f9fa;
+    transition: all 0.15s;
+}
+
+.pf-scale-item input:checked + span {
+    background: var(--pf-primary);
+    border-color: var(--pf-primary);
+    color: #fff;
+}
+
+.pf-scale-item:hover span {
+    border-color: var(--pf-primary);
+}
+
+/* ─── Section/Heading ────────────────────────────────── */
+.pf-section-heading {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px 28px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border-left: 4px solid var(--pf-primary);
+}
+
+.pf-section-heading h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.pf-section-heading p {
+    color: #888;
+    font-size: 14px;
+}
+
+.pf-section-break hr {
+    border: none;
+    height: 1px;
+    background: rgba(255,255,255,0.3);
+    margin: 8px 0;
+}
+
+/* ─── Submit ─────────────────────────────────────────── */
+.pf-submit-row {
+    text-align: left;
+    padding: 10px 0 0;
+}
+
+.pf-btn-submit {
+    display: inline-flex;
+    align-items: center;
+    padding: 14px 40px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    color: #fff;
+    background: var(--pf-primary);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 10px 20px rgba(5, 25, 40, 0.32);
+}
+
+.pf-btn-submit:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 26px rgba(5, 25, 40, 0.38);
+}
+
+.pf-btn-submit:active {
+    transform: translateY(0);
+}
+
+/* ─── Footer ─────────────────────────────────────────── */
+.pf-footer {
+    text-align: center;
+    padding: 24px;
+    color: rgba(255,255,255,0.72);
+}
+
+.pf-footer small {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+}
+
+.pf-recaptcha-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pf-recaptcha-group .g-recaptcha {
+    transform-origin: left top;
+}
+
+/* ──────────────────────────────────────────────────────
+   CONVERSATIONAL MODE
+   ────────────────────────────────────────────────────── */
+.pf-body-conversational {
+    background:
+        radial-gradient(circle at 5% 8%, rgba(4, 144, 187, 0.2), transparent 34%),
+        radial-gradient(circle at 94% 86%, rgba(255, 193, 7, 0.14), transparent 30%),
+        linear-gradient(130deg, #05141f 0%, #0a2c3f 50%, #0f4155 100%);
+    color: #fff;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Progress */
+.pf-conv-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    z-index: 100;
+}
+
+.pf-conv-progress-bar {
+    height: 100%;
+    background: var(--pf-primary);
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Slides */
+.pf-conv-slide {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.pf-conv-slide.pf-conv-active {
+    display: flex;
+}
+
+.pf-conv-slide-inner {
+    max-width: 640px;
+    width: 100%;
+    padding: 20px 40px;
+}
+
+/* Slide Animations */
+.pf-conv-enter-up {
+    animation: pfSlideInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.pf-conv-exit-up {
+    animation: pfSlideOutUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.pf-conv-enter-down {
+    animation: pfSlideInDown 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.pf-conv-exit-down {
+    animation: pfSlideOutDown 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes pfSlideInUp {
+    from { opacity: 0; transform: translateY(60px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pfSlideOutUp {
+    from { opacity: 1; transform: translateY(0); }
+    to   { opacity: 0; transform: translateY(-60px); }
+}
+@keyframes pfSlideInDown {
+    from { opacity: 0; transform: translateY(-60px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pfSlideOutDown {
+    from { opacity: 1; transform: translateY(0); }
+    to   { opacity: 0; transform: translateY(60px); }
+}
+
+/* Welcome */
+.pf-conv-title {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.2;
+}
+
+.pf-conv-desc {
+    font-size: 18px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 32px;
+}
+
+/* Question */
+.pf-conv-step-num {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--pf-primary);
+    margin-bottom: 8px;
+}
+
+.pf-conv-question {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.pf-conv-qdesc {
+    font-size: 16px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 24px;
+}
+
+/* Conversational Inputs */
+.pf-conv-input-area {
+    margin-bottom: 24px;
+}
+
+.pf-conv-input {
+    display: block;
+    width: 100%;
+    padding: 16px 0;
+    font-size: 24px;
+    font-family: inherit;
+    color: #fff;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid rgba(255,255,255,0.3);
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.pf-conv-input:focus {
+    border-bottom-color: var(--pf-primary);
+}
+
+.pf-conv-input::placeholder {
+    color: rgba(255,255,255,0.3);
+}
+
+.pf-conv-textarea {
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 18px;
+    resize: vertical;
+}
+
+/* Conversational Choices */
+.pf-conv-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pf-conv-choice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 400;
+}
+
+.pf-conv-choice:hover {
+    background: rgba(255,255,255,0.14);
+    border-color: var(--pf-primary);
+}
+
+.pf-conv-choice input {
+    display: none;
+}
+
+.pf-conv-choice input:checked ~ .pf-conv-choice-key {
+    background: var(--pf-primary);
+    border-color: var(--pf-primary);
+}
+
+.pf-conv-choice input:checked ~ .pf-conv-choice-text {
+    font-weight: 600;
+}
+
+.pf-conv-choice-key {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: all 0.15s;
+}
+
+.pf-conv-choice-text {
+    font-size: 16px;
+}
+
+/* Conversational Rating */
+.pf-conv-rating {
+    display: flex;
+    gap: 12px;
+}
+
+.pf-conv-star {
+    font-size: 40px;
+    color: rgba(255,255,255,0.2);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.pf-conv-star:hover,
+.pf-conv-star.active {
+    color: #ffb800;
+    transform: scale(1.2);
+}
+
+/* Conversational Scale */
+.pf-conv-scale {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.pf-conv-scale-item {
+    cursor: pointer;
+}
+
+.pf-conv-scale-item input {
+    display: none;
+}
+
+.pf-conv-scale-item span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.15s;
+}
+
+.pf-conv-scale-item input:checked + span {
+    background: var(--pf-primary);
+    border-color: var(--pf-primary);
+}
+
+.pf-conv-scale-item:hover span {
+    border-color: var(--pf-primary);
+}
+
+/* Navigation Buttons */
+.pf-conv-nav {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.pf-conv-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+    color: #fff;
+    background: var(--pf-primary);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.pf-conv-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.pf-conv-btn-prev {
+    background: rgba(255,255,255,0.1);
+}
+
+.pf-conv-key {
+    font-size: 11px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.5);
+    margin-left: 4px;
+}
+
+.pf-conv-start {
+    font-size: 18px;
+    padding: 16px 36px;
+}
+
+.pf-conv-recaptcha-wrap {
+    margin-bottom: 12px;
+}
+
+.pf-conv-footer {
+    position: fixed;
+    bottom: 20px;
+    right: 30px;
+    color: rgba(255,255,255,0.2);
+}
+
+/* ──────────────────────────────────────────────────────
+   THANK YOU PAGE
+   ────────────────────────────────────────────────────── */
+.pf-body-thankyou {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pf-thankyou-wrapper {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.pf-thankyou-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 48px 40px;
+    max-width: 500px;
+    margin: 0 auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+.pf-thankyou-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, #48bb78, #38a169);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(72, 187, 120, 0.4);
+}
+
+.pf-thankyou-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+}
+
+.pf-thankyou-subtitle {
+    font-size: 14px;
+    color: #999;
+}
+
+/* ──────────────────────────────────────────────────────
+   CLASSIC POLISH PASS
+   ────────────────────────────────────────────────────── */
+.pf-body-classic {
+    background:
+        radial-gradient(circle at 8% 10%, rgba(15, 122, 168, 0.24), transparent 40%),
+        radial-gradient(circle at 88% 14%, rgba(252, 186, 3, 0.2), transparent 34%),
+        linear-gradient(140deg, #031926 0%, #0a2f45 48%, #11506d 100%);
+}
+
+.pf-form-wrapper {
+    max-width: 780px;
+}
+
+.pf-form-header {
+    border-radius: 20px;
+    padding: 34px 34px 22px;
+    box-shadow: 0 20px 36px rgba(3, 21, 33, 0.28);
+}
+
+.pf-form-title {
+    font-size: 34px;
+    letter-spacing: -0.02em;
+}
+
+.pf-form-desc {
+    font-size: 15px;
+    color: #4a5a68;
+}
+
+.pf-field-group {
+    border-radius: 16px;
+    padding: 24px 26px;
+    box-shadow: 0 14px 30px rgba(3, 21, 33, 0.2);
+}
+
+.pf-label {
+    font-size: 16px;
+}
+
+.pf-help-text {
+    font-size: 13px;
+    color: #667586;
+}
+
+.pf-input,
+.pf-textarea,
+.pf-select {
+    background: #ffffff;
+    border: 1px solid #d5dee6;
+    border-radius: 10px;
+    padding: 13px 15px;
+}
+
+.pf-input:focus,
+.pf-textarea:focus,
+.pf-select:focus {
+    border-color: var(--pf-primary);
+    box-shadow: 0 0 0 4px rgba(17, 80, 109, 0.12);
+}
+
+.pf-choice-item {
+    background: #fff;
+    border: 1px solid #d4dee7;
+    border-radius: 10px;
+}
+
+.pf-choice-item:hover {
+    transform: translateY(-1px);
+}
+
+.pf-submit-row {
+    padding-top: 2px;
+}
+
+.pf-btn-submit {
+    min-width: 210px;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 16px;
+}
+
+.pf-recaptcha-group {
+    padding-top: 18px;
+    padding-bottom: 18px;
+}
+
+.pf-recaptcha-group .g-recaptcha {
+    margin-top: 4px;
+}
+
+/* ─── Responsive ─────────────────────────────────────── */
+@media (max-width: 640px) {
+    .pf-body-classic { padding: 16px 12px; }
+    .pf-form-header { padding: 24px 20px 16px; }
+    .pf-form-title { font-size: 22px; }
+    .pf-field-group { padding: 18px 20px; }
+
+    .pf-conv-title { font-size: 28px; }
+    .pf-conv-question { font-size: 22px; }
+    .pf-conv-input { font-size: 18px; }
+    .pf-conv-slide-inner { padding: 20px; }
+}
